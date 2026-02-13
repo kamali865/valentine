@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Cinematic Love Story ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Parisienne&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --rose: #ff4d6d; --dark: #0f0001; --gold: #f3d4a0; --glass: rgba(15, 0, 1, 0.9); }
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        
+        body { background: #000; color: white; font-family: 'Poppins', sans-serif; overflow: hidden; height: 100vh; width: 100vw; cursor: default; }
+
+        /* --- HEART TRAIL --- */
+        .trail-heart { position: fixed; pointer-events: none; z-index: 200000; color: var(--rose); font-size: 15px; animation: trailFade 1s forwards; }
+        @keyframes trailFade { to { opacity: 0; transform: translateY(-20px) scale(1.5); } }
+
+        /* --- BUBBLE HEART BACKGROUND --- */
+        #heart-bg { position: fixed; inset: 0; pointer-events: none; z-index: 0; background: radial-gradient(circle, #2b0005 0%, #000 100%); transition: 1s; }
+        .bubble-heart { position: absolute; bottom: -100px; color: rgba(255, 77, 109, 0.3); animation: bubbleRise 12s infinite linear; }
+        @keyframes bubbleRise { 0% { transform: translateY(0) scale(0.5); opacity: 0; } 50% { opacity: 0.6; } 100% { transform: translateY(-120vh) scale(1.5); opacity: 0; } }
+
+        /* --- THEATRE --- */
+        #theatre-stage { position: fixed; inset: 0; z-index: 50000; background: #000; display: flex; align-items: center; justify-content: center; }
+        .curtain { position: absolute; width: 50%; height: 100%; background: #600000; z-index: 10; transition: 2.5s ease-in-out; box-shadow: inset 0 0 50px black; }
+        .curtain.left { left: 0; border-right: 2px solid #400; } .curtain.right { right: 0; border-left: 2px solid #400; }
+        .intro-card { background: var(--glass); border: 2px solid var(--rose); border-radius: 40px; padding: 50px; text-align: center; z-index: 20; box-shadow: 0 0 40px var(--rose); width: 90%; max-width: 600px; }
+
+        /* --- UI ELEMENTS --- */
+        .btn-pink { background: var(--rose); color: white; border: none; padding: 12px 30px; border-radius: 50px; cursor: pointer; font-weight: 600; box-shadow: 0 0 15px var(--rose); transition: 0.3s; }
+        .btn-grey { background: #444; color: white; border: none; padding: 12px 30px; border-radius: 50px; cursor: pointer; opacity: 0.8; }
+        #music-toggle { position: fixed; top: 20px; left: 20px; z-index: 100000; background: rgba(255,255,255,0.1); width: 45px; height: 45px; display: none; align-items: center; justify-content: center; border-radius: 50%; border: 1px solid white; cursor: pointer; }
+        .nav-controls { position: fixed; bottom: 30px; width: 100%; display: none; justify-content: center; gap: 20px; z-index: 10000; }
+
+        /* --- SECTIONS (FIXED ALIGNMENT) --- */
+        .section { display: none; height: 100vh; width: 100%; flex-direction: column; align-items: center; justify-content: flex-start; position: absolute; padding: 80px 20px 20px 20px; text-align: center; overflow-y: auto; }
+        .active-section { display: flex; animation: fadeIn 0.8s forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+
+        /* --- 3D GALLERY --- */
+        .gallery-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 15px; perspective: 1000px; width: 100%; max-width: 1200px; }
+        .photo-card { aspect-ratio: 1/1; background: white; padding: 5px; border-radius: 8px; cursor: pointer; transition: 0.5s; }
+        .photo-card img { width: 100%; height: 100%; object-fit: cover; border-radius: 4px; }
+        .photo-card:hover { transform: scale(1.1) translateZ(50px); z-index: 100; box-shadow: 0 0 20px var(--rose); }
+
+        /* --- SLIDESHOW MODAL --- */
+        #slideshow-modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.98); z-index: 100000; flex-direction: column; align-items: center; justify-content: center; }
+        #modal-img { max-width: 85%; max-height: 70vh; border: 6px solid white; box-shadow: 0 0 40px var(--rose); }
+        .close-ss { position: absolute; top: 20px; right: 30px; font-size: 3.5rem; color: white; cursor: pointer; }
+
+        /* --- QUIZ --- */
+        .quiz-box { background: white; border-radius: 20px; padding: 40px; width: 90%; max-width: 400px; color: #333; box-shadow: 0 0 30px var(--rose); margin-top: 20px; }
+        .quiz-opt { width: 100%; padding: 12px; margin: 10px 0; border: 2px solid #eee; border-radius: 10px; cursor: pointer; font-weight: 600; text-align: center; transition: 0.2s; }
+        .quiz-opt:hover { border-color: var(--rose); background: #fff5f7; }
+
+        /* --- FALLING GIFS --- */
+        .crying-gif { position: fixed; top: -150px; z-index: 60000; width: 140px; animation: fall 3.5s linear forwards; }
+        @keyframes fall { to { transform: translateY(115vh); } }
+
+        /* --- FIREWORKS --- */
+        canvas { position: fixed; top: 0; left: 0; pointer-events: none; z-index: 150000; }
+
+        .pill-touch { background: white; color: var(--rose); padding: 18px 50px; border-radius: 50px; font-weight: bold; font-size: 1.4rem; cursor: pointer; box-shadow: 0 0 30px white; animation: pulse 2s infinite; }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
+
+        /* --- RESPONSIVE MOBILE PATCH --- */
+        @media (max-width: 768px) {
+            .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+            .intro-card { padding: 30px 20px; }
+            #sec-3 > div { flex-direction: column !important; gap: 20px !important; }
+            #sec-3 img { width: 85% !important; max-width: 300px; }
+            .section { padding-top: 40px; }
+            .nav-controls { bottom: 20px; }
+        }
+
+        @media (max-width: 480px) {
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+            .intro-card h1 { font-size: 2rem !important; }
+            .quiz-box { padding: 25px 15px; }
+            #sec-5 div { width: 95% !important; padding: 20px !important; }
+            .pill-touch { padding: 15px 30px; font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="heart-bg"></div>
+    <div id="music-toggle" onclick="toggleMusic()">🎵</div>
+    <canvas id="fireworksCanvas"></canvas>
+
+    <audio id="bgm" loop><source src="song.mp3.mp3" type="audio/mpeg"></audio>
+    <audio id="crackerSound"><source src="https://www.soundjay.com/misc/sounds/firework-01.mp3" type="audio/mpeg"></audio>
+
+    <!-- THEATRE -->
+    <div id="theatre-stage">
+        <div class="curtain left" id="l-curtain"></div>
+        <div class="curtain right" id="r-curtain"></div>
+        <div class="intro-card" id="intro-card">
+            <h1 style="font-family: 'Dancing Script'; font-size: 3rem; margin-bottom: 20px;">Our Cinematic Story ❤️</h1>
+            <p style="margin-bottom: 30px;">Do you wanna see what I made for you?</p>
+            <div style="display: flex; gap: 20px; justify-content: center;">
+                <button class="btn-pink" onclick="startStory()">Yes! 😍</button>
+                <button class="btn-grey" onclick="spawnSadPikachu()">No... 🥺</button>
+            </div>
+            <p id="no-caption" style="display:none; color: var(--rose); margin-top: 15px; font-weight: bold;">Please click Yes! I worked so hard on this for you! 🥺</p>
+        </div>
+    </div>
+
+    <!-- GLOBAL NAV -->
+    <div class="nav-controls" id="nav-bar">
+        <button class="btn-pink" style="padding: 8px 25px;" onclick="moveSection(-1)">← Back</button>
+        <button class="btn-pink" style="padding: 8px 25px;" onclick="moveSection(1)">Next →</button>
+    </div>
+
+    <!-- 1: GALLERY -->
+    <section class="section active-section" id="sec-1">
+        <h2 id="gallery-title" style="font-family: 'Dancing Script'; font-size: 2.5rem; color: var(--rose); margin-bottom: 25px;">Our Memories</h2>
+        <div class="gallery-grid" id="gallery-root"></div>
+    </section>
+
+    <!-- 2: QUIZ -->
+    <section class="section" id="sec-2">
+        <div class="quiz-box">
+            <h3 id="quiz-q" style="font-family: 'Dancing Script'; font-size: 1.8rem; margin-bottom: 20px;">Question</h3>
+            <div id="quiz-options"></div>
+            <p id="kill-msg" style="display:none; color: red; font-weight: bold; margin-top: 15px;">I WILL KILL YOU! 🔪😤</p>
+        </div>
+    </section>
+
+    <!-- 3: ROSE DAY -->
+    <section class="section" id="sec-3">
+        <div style="display: flex; align-items: center; gap: 50px; max-width: 1000px; margin-top: 50px; width: 100%; justify-content: center;">
+            <div style="text-align: left; font-family: 'Dancing Script'; font-size: 2rem; color: var(--gold); line-height: 1.8;">
+                "Every rose in this world is<br>less beautiful than ME..."<br><br>
+                "WHERE IS MY REAL ROSE🥺"
+            </div>
+            <div onclick="kissBurst(event)">
+                <img src="https://images.unsplash.com/photo-1582794543139-8ac9cb0f7b11?q=80&w=600" style="width: 350px; border: 8px solid white; border-radius: 20px; box-shadow: 0 0 40px var(--rose); cursor: pointer;">
+                <p style="margin-top: 15px; font-weight: bold;">(Touch the bouquet)</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4: PROMISE DAY -->
+    <section class="section" id="sec-4">
+        <div class="intro-card" style="border-radius: 60px; max-width: 500px; margin-top: 50px;">
+            <h2 style="font-family: 'Dancing Script'; font-size: 2.5rem; margin-bottom: 20px;">My Promise to You 💍</h2>
+            <p style="font-size: 1.2rem; line-height: 1.6; margin-bottom: 30px; font-weight: bold;">
+                "A special promise for us to remain exactly as we are."
+            </p>
+            <div style="position: relative; height: 60px; display: flex; justify-content: center; gap: 20px;">
+                <button class="btn-pink" onclick="moveSection(1)">I Promise ❤️</button>
+                <button class="btn-grey" id="dodge-promise" onmouseover="dodge('dodge-promise')">No</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5: LETTER -->
+    <section class="section" id="sec-5">
+        <div id="letter-box" style="background: linear-gradient(90deg, #d4a76a, #f3d4a0, #d4a76a); color: #4a2c00; padding: 40px; border-radius: 10px; width: 90%; max-width: 450px; font-family: 'Parisienne'; font-size: 1.4rem; border: 2px solid #8b5a2b; box-shadow: 0 20px 50px rgba(0,0,0,0.5); margin-top: 50px; line-height: 1.4;">
+            Hey 🤍,<br><br>
+           I don’t always say this out loud, but you mean a lot to me. Being with you feels calm and easy, never forced. I like how we can talk about anything and still laugh at the smallest things. You understand me in ways I didn’t expect anyone to, and with you, I don’t feel like I have to pretend or impress. You’ve become a steady part of my everyday thoughts. I respect the way you handle things and the way you care for me. Even on normal days, you make them better just by being there. I’m grateful for what we’re building together, and I’m really happy it’s you I get to share this with 🤍
+        </div>
+    </section>
+
+    <!-- 6: VALENTINE -->
+    <section class="section" id="sec-6">
+        <div class="intro-card" id="val-card">
+            <h1 style="font-family: 'Dancing Script'; font-size: 3.5rem; margin-bottom: 25px;">Will You Be My Valentine?</h1>
+            <p style="margin-bottom: 40px; font-size: 1.2rem;">You are the best thing that ever happened to me.</p>
+            <div style="position: relative; height: 100px; display: flex; justify-content: center; align-items: center; gap: 30px;">
+                <button class="btn-pink" id="val-yes" style="background: #28a745; font-size: 1.2rem;" onclick="showPill()">Accepted Forever ❤️</button>
+                <button class="btn-grey" id="dodge-val" onmouseover="dodge('dodge-val')">Decline</button>
+            </div>
+        </div>
+        <div id="final-pill-container" style="display: none; margin-top: 30px;">
+            <div class="pill-touch" onclick="celebrate()">Touch here for a surprise! ✨</div>
+        </div>
+    </section>
+
+    <!-- SLIDESHOW MODAL -->
+    <div id="slideshow-modal">
+        <span class="close-ss" onclick="closeSlideshow()">&times;</span>
+        <img id="modal-img" src="">
+        <div style="margin-top: 25px; display: flex; gap: 25px;">
+            <button class="btn-pink" style="padding: 10px 20px;" onclick="changeSlide(-1)">Prev</button>
+            <button class="btn-pink" id="play-pause" style="padding: 10px 20px;" onclick="toggleAuto()">Pause ⏸</button>
+            <button class="btn-pink" style="padding: 10px 20px;" onclick="changeSlide(1)">Next</button>
+        </div>
+    </div>
+
+    <script>
+        let currentSection = 1;
+        let dodgeCount = { 'dodge-promise': 0, 'dodge-val': 0 };
+        const photoUrls = [];
+        let ssIdx = 0;
+        let ssInterval;
+        let isPlaying = true;
+        let isSadMode = false;
+
+        // HEART TRAIL
+        document.addEventListener('mousemove', (e) => {
+            if(Math.random() > 0.8) {
+                const h = document.createElement('div');
+                h.className = 'trail-heart'; 
+                h.innerHTML = isSadMode ? '❤️' : '❤️';
+                h.style.left = e.clientX + 'px'; h.style.top = e.clientY + 'px';
+                document.body.appendChild(h);
+                setTimeout(() => h.remove(), 1000);
+            }
+        });
+
+        // BUBBLE HEARTS
+        function createBubble() {
+            const h = document.createElement('div');
+            h.className = 'bubble-heart'; 
+            h.innerHTML = isSadMode ? '❤️' : '❤️';
+            h.style.left = Math.random() * 100 + 'vw';
+            h.style.fontSize = (20 + Math.random() * 30) + 'px';
+            h.style.animationDuration = (8 + Math.random() * 10) + 's';
+            document.getElementById('heart-bg').appendChild(h);
+            setTimeout(() => h.remove(), 12000);
+        }
+        setInterval(createBubble, 500);
+
+        function toggleMusic() { const m = document.getElementById('bgm'); m.paused ? m.play() : m.pause(); }
+
+        function startStory() {
+            document.getElementById('bgm').play();
+            document.getElementById('music-toggle').style.display = 'flex';
+            document.getElementById('l-curtain').style.transform = 'translateX(-100%)';
+            document.getElementById('r-curtain').style.transform = 'translateX(100%)';
+            document.getElementById('intro-card').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('theatre-stage').style.display = 'none';
+                document.getElementById('nav-bar').style.display = 'flex';
+                initGallery(); initQuiz();
+            }, 2500);
+        }
+
+        // NO BUTTON CLICKED
+        function spawnSadPikachu() {
+            isSadMode = true;
+            document.getElementById('no-caption').style.display = 'block';
+            document.getElementById('heart-bg').style.background = 'radial-gradient(circle, #1a0000 0%, #000 100%)';
+            
+            const pikachu = 'https://media.tenor.com/2f77SjYn06AAAAAj/pikachu-sad.gif';
+            for(let i=0; i<15; i++) {
+                setTimeout(() => {
+                    const img = document.createElement('img');
+                    img.src = pikachu; img.className = 'crying-gif';
+                    img.style.left = Math.random() * 85 + 'vw';
+                    document.body.appendChild(img);
+                    setTimeout(() => img.remove(), 3500);
+                }, i * 300);
+            }
+        }
+
+        function initGallery() {
+    const root = document.getElementById('gallery-root');
+    
+    // Updated this list to match the ".jpg" files I see in your folder
+    const imageList = [
+        "1.jpg", "2.jpg", "3.jpg", "4.jpg", "6.jpg", 
+        "7.jpg", "8.jpg", "9.jpg", "10.jpg", "11.jpg",
+         "12.jpg", "17.jpg", "18.jpg", "19.jpg", "20.jpg", 
+         "21.jpg","24.jpg", "25.jpg", "26.jpg", "27.jpg"
+    ];
+
+    root.innerHTML = '';
+    photoUrls.length = 0;
+    document.getElementById('gallery-title').innerText = `Our ${imageList.length} Memories ❤️`;
+
+    imageList.forEach((imgSrc, index) => {
+        const card = document.createElement('div');
+        card.className = 'photo-card';
+        card.innerHTML = `<img src="${imgSrc}" onerror="this.parentElement.style.display='none'" onclick="openSS(${index})">`;
+        root.appendChild(card);
+        photoUrls.push(imgSrc);
+    });
+}
+
+        function openSS(idx) { ssIdx = idx; document.getElementById('modal-img').src = photoUrls[ssIdx]; document.getElementById('slideshow-modal').style.display = 'flex'; startAuto(); }
+        function closeSlideshow() { document.getElementById('slideshow-modal').style.display = 'none'; stopAuto(); }
+        function changeSlide(dir) { ssIdx = (ssIdx + dir + photoUrls.length) % photoUrls.length; document.getElementById('modal-img').src = photoUrls[ssIdx]; }
+        function startAuto() { isPlaying = true; document.getElementById('play-pause').innerText = "Pause ⏸"; ssInterval = setInterval(() => changeSlide(1), 2500); }
+        function stopAuto() { isPlaying = false; document.getElementById('play-pause').innerText = "Play ▶️"; clearInterval(ssInterval); }
+        function toggleAuto() { isPlaying ? stopAuto() : startAuto(); }
+
+        // QUIZ
+        const quizData = [
+            { q: "When did we first meet with mutual love?", a: ["Oct 1", "Oct 5", "Oct 10", "Nov 5"], c: 1 },
+            { q: "What was the first gift?", a: ["Watch", "Ring", "Perfume", "Bracelet"], c: 1 },
+            { q: "Who proposed first?", a: ["Me", "You", "Both", "Nobody"], c: 0 },
+            { q: "Who is most caring one?", a: ["You", "Me", "Equal", "None"], c: 2 },
+            { q: "What do she love more?", a: ["Tea", "Coffee", "Juice", "Water"], c: 0 },
+            { q: "How many years have we been together?", a: ["7 1/2 year", "6years", "6 1/2 years", "7 years"], c: 2 }
+        ];
+        let qIdx = 0;
+        function initQuiz() {
+            const d = quizData[qIdx]; document.getElementById('quiz-q').innerText = d.q;
+            const container = document.getElementById('quiz-options'); container.innerHTML = '';
+            d.a.forEach((opt, i) => {
+                const b = document.createElement('div'); b.className = 'quiz-opt'; b.innerText = opt;
+                b.onclick = () => { 
+                    if(i === d.c) { 
+                        launchFireworks(); 
+                        qIdx++; 
+                        if(qIdx < quizData.length) initQuiz(); 
+                        else document.getElementById('sec-2').innerHTML = "<h2 style='color:var(--rose)'>survival level: expert! ❤️💍</h2>";
+                    } else {
+                        isSadMode = true;
+                        document.getElementById('kill-msg').style.display = 'block';
+                        document.getElementById('heart-bg').style.background = 'radial-gradient(circle, #1a0000 0%, #000 100%)';
+                    }
+                };
+                container.appendChild(b);
+            });
+        }
+
+        // FIREWORKS
+        const canvas = document.getElementById('fireworksCanvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+        let particles = [];
+
+        function launchFireworks() {
+            document.getElementById('crackerSound').play();
+            const startX = Math.random() * window.innerWidth;
+            const startY = Math.random() * (window.innerHeight * 0.7);
+            for(let i=0; i<100; i++) {
+                particles.push({
+                    x: startX, y: startY,
+                    vx: Math.random()*10 - 5, vy: Math.random()*10 - 5,
+                    color: `hsl(${Math.random()*360}, 100%, 70%)`,
+                    life: 80 + Math.random() * 40
+                });
+            }
+            animateFireworks();
+        }
+
+        function animateFireworks() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            if (particles.length === 0) return;
+            particles.forEach((p, i) => {
+                p.x += p.vx; p.y += p.vy; p.life--;
+                ctx.fillStyle = p.color;
+                ctx.beginPath(); ctx.arc(p.x, p.y, 3, 0, Math.PI * 2); ctx.fill();
+                if (p.life <= 0) particles.splice(i, 1);
+            });
+            requestAnimationFrame(animateFireworks);
+        }
+
+        function dodge(id) {
+            const btn = document.getElementById(id);
+            if(dodgeCount[id] < 5) {
+                btn.style.position = 'absolute';
+                btn.style.left = Math.random() * 80 + '%';
+                btn.style.top = Math.random() * 80 + '%';
+                dodgeCount[id]++;
+            } else {
+                btn.style.position = 'relative'; btn.style.left = '0'; btn.style.top = '0';
+                btn.innerText = "Click Yes 🥰"; btn.style.background = "#28a745";
+                btn.onmouseover = null;
+                btn.onclick = () => { launchFireworks(); moveSection(1); };
+            }
+        }
+
+        function kissBurst(e) {
+            for(let i=0; i<25; i++) {
+                const k = document.createElement('div');
+                k.innerHTML = '💋'; k.style.position = 'fixed'; k.style.left = e.clientX + 'px'; k.style.top = e.clientY + 'px';
+                k.style.fontSize = '2.5rem'; k.style.pointerEvents = 'none'; document.body.appendChild(k);
+                const angle = Math.random() * Math.PI * 2; const dist = 100 + Math.random() * 200;
+                k.animate([{ transform: 'translate(0,0) scale(1)', opacity: 1 }, { transform: `translate(${Math.cos(angle)*dist}px, ${Math.sin(angle)*dist}px) scale(0)`, opacity: 0 }], { duration: 1200 });
+                setTimeout(() => k.remove(), 1200);
+            }
+        }
+
+        function showPill() { document.getElementById('val-card').style.display = 'none'; document.getElementById('final-pill-container').style.display = 'block'; }
+
+        function celebrate() {
+            launchFireworks();
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(s => s.style.display = 'none');
+            document.getElementById('nav-bar').style.display = 'none';
+
+            const finalOverlay = document.createElement('div');
+            finalOverlay.style.cssText = `position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 100; text-align: center; pointer-events: none; padding: 20px;`;
+            finalOverlay.innerHTML = `<h1 style="font-family:'Dancing Script'; font-size:12vw; color:white; text-shadow: 0 0 20px #ff4d6d, 0 0 40px #ff4d6d; margin:0; max-font-size: 6rem;">Happy Valentine's Day! ❤️</h1><p style="font-size:6vw; color:#f3d4a0; margin-top:20px; text-shadow: 0 0 10px black; max-font-size: 2.5rem;">I Love You Forever! 💍</p>`;
+            document.body.appendChild(finalOverlay);
+
+            setInterval(() => { launchFireworks(); }, 1500);
+            setInterval(createBubble, 200); 
+        }
+
+        function moveSection(dir) {
+            document.getElementById(`sec-${currentSection}`).classList.remove('active-section');
+            currentSection += dir;
+            document.getElementById(`sec-${currentSection}`).classList.add('active-section');
+        }
+    </script>
+</body>
+</html>
